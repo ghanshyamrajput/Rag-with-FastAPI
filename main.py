@@ -66,8 +66,12 @@ prompt = ChatPromptTemplate.from_messages([
 # Creating chain
 chain = {"question": RunnablePassthrough(), "context": retriever | format_docs} | prompt | model |parser
 
+
 # trial run
 query = input("input your query")
 response = chain.invoke(query)
 
 print(response)
+
+
+
