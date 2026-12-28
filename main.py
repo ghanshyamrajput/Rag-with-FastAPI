@@ -68,10 +68,13 @@ chain = {"question": RunnablePassthrough(), "context": retriever | format_docs} 
 #sgit
 
 # trial run
-query = input("input your query")
-response = chain.invoke(query)
+#query = input("input your query")
+#response = chain.invoke(query)
 
-print(response)
+#print(response)
 
-
+@app.post("/ask",response_model=AnswerResponse)
+def ask_question(req:QueryRequest):
+    answer = chain.invoke(req.question)
+    return AnswerResponse(status="success 200",result = answer)
 
