@@ -1,0 +1,5 @@
+.env
+.venv/
+project/
+__pycache__/
+*.pyc
